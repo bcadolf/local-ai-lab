@@ -10,18 +10,24 @@ async def main():
         model="llama3.2",
     )
 
-    assistant = AssistantAgent(
-        name="assistant",
+    writer = AssistantAgent(
+        name="writer",
         model_client=model_client,
-        system_message="You are a helpful AI assistant."
+        system_message="You are a helpful AI assistant that writes content."
+    )
+
+    critic = AssistantAgent(
+        name="critic",
+        model_client=model_client,
+        system_message="You are a helpful AI assistant that critiques the writer's output and provides suggestions for improvement."
     )
 
 
-    termination = MaxMessageTermination(max_messages=2)
+    termination = MaxMessageTermination(max_messages=3)
 
-    team = RoundRobinGroupChat([assistant], termination_condition=termination)
+    team = RoundRobinGroupChat([writer, critic], termination_condition=termination)
 
-    result = await team.run(task="Explain a neural network in five sentances.")
+    result = await team.run(task="Write a short story about a Great Dane named Calypso.")
 
     for message in result.messages:
         print(f"{message.source}: {message.content}\n")
