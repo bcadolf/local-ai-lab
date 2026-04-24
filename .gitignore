@@ -13,6 +13,25 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Ollama / Large Files (Optional)
+# Large Files (Optional)
 *.log
 .env
+
+# Ignore the main models
+base_models/
+
+# Ignore any sub-models or fine-tuned adapters
+adapters/
+checkpoints/
+sub_brains/
+
+# Ignore large binary formats
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# Ignore local logs/cache
+.cache/
+logs/
+
